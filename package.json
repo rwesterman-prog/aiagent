@@ -1,0 +1,23 @@
+{
+  "name": "practice-intake-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rules-based psychiatric practice intake and scheduling MVP.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "package:student": "powershell -ExecutionPolicy Bypass -File scripts/package-student.ps1",
+    "twilio:check": "node scripts/check-twilio-config.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^4.18.3",
+    "googleapis": "^171.4.0",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

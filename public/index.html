@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Camelback Integrated Health AI Workbench</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Staff AI Operations</p>
+        <h1 id="practiceTitle">Camelback Integrated Health AI Workbench</h1>
+        <p id="practiceSubtitle" class="subtitle-line"></p>
+      </div>
+      <div class="topbar-actions">
+        <span id="healthBadge" class="badge neutral">Checking</span>
+        <span id="availabilityBadge" class="badge neutral">Availability</span>
+        <button id="clearAllBtn" class="danger subtle" type="button">Clear All</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Primary">
+      <button class="tab active" data-tab="workQueue" type="button">Work Queue</button>
+      <button class="tab" data-tab="callFlow" type="button">Call Handling</button>
+      <button class="tab" data-tab="payerRules" type="button">Payer Rules</button>
+      <button class="tab" data-tab="providers" type="button">Providers</button>
+      <button class="tab" data-tab="agentTools" type="button">System</button>
+    </nav>
+
+    <main>
+      <section id="workQueue" class="panel active">
+        <div class="queue-summary" aria-label="Queue summary">
+          <div class="metric">
+            <span id="newPatientCount">0</span>
+            <small>New / Potential</small>
+          </div>
+          <div class="metric">
+            <span id="existingPatientCount">0</span>
+            <small>Existing Patients</small>
+          </div>
+          <div class="metric">
+            <span id="openTaskCount">0</span>
+            <small>Open Tasks</small>
+          </div>
+          <div class="metric">
+            <span id="insuranceReviewCount">0</span>
+            <small>Insurance Review</small>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          <section class="surface table-wrap queue-section priority">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Messages and requests</p>
+                <h2>Existing Patients</h2>
+              </div>
+            </div>
+            <div id="existingPatientsTable"></div>
+          </section>
+          <section class="surface table-wrap queue-section">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Prospective intake</p>
+                <h2>New / Potential Patients</h2>
+              </div>
+            </div>
+            <div id="leadsTable"></div>
+          </section>
+          <section class="surface table-wrap queue-section">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">Front desk action list</p>
+                <h2>Staff Follow-Up</h2>
+              </div>
+            </div>
+            <div id="tasksTable"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="callFlow" class="panel">
+        <div class="toolbar">
+          <div class="segmented" role="tablist" aria-label="Caller type">
+            <button class="segment active" data-flow="newClient" type="button">New Client</button>
+            <button class="segment" data-flow="currentClient" type="button">Current Client</button>
+          </div>
+        </div>
+
+        <div id="newClientFlow" class="flow-grid">
+          <form id="newClientForm" class="surface form-grid">
+            <label>
+              Name
+              <input name="name" autocomplete="name" placeholder="Caller name" required />
+            </label>
+            <label>
+              Phone
+              <input name="phone" autocomplete="tel" placeholder="602-555-0100" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" autocomplete="email" placeholder="client@example.com" required />
+            </label>
+            <label>
+              Client state
+              <select name="state">
+                <option value="AZ">Arizona</option>
+                <option value="OR">Oregon</option>
+                <option value="WA">Washington</option>
+              </select>
+            </label>
+            <label>
+              Service
+              <select name="requested_service">
+                <option value="psychiatric_evaluation_new_client">Psychiatric evaluation for new client</option>
+                <option value="therapy">Therapy</option>
+                <option value="something else">Something else</option>
+              </select>
+            </label>
+            <label>
+              Insurance
+              <input name="insurance_name" placeholder="BCBS, Aetna, Medicaid Plan A" required />
+            </label>
+            <label>
+              Plan type
+              <select name="plan_type">
+                <option value="commercial">Commercial / employer</option>
+                <option value="medicaid">Medicaid</option>
+                <option value="medicare">Medicare</option>
+                <option value="marketplace">Marketplace</option>
+                <option value="self_pay">Self-pay</option>
+                <option value="unknown">Unsure</option>
+              </select>
+            </label>
+            <button class="primary wide" type="submit">Screen for Staff Follow-Up</button>
+          </form>
+
+          <section id="screeningResult" class="surface result-pane">
+            <h2>Screening</h2>
+            <div id="screeningContent" class="empty-state">No active intake.</div>
+          </section>
+        </div>
+
+        <div id="currentClientFlow" class="flow-grid hidden">
+          <form id="currentClientForm" class="surface form-grid">
+            <label>
+              Name
+              <input name="name" placeholder="Client name" required />
+            </label>
+            <label>
+              Provider
+              <input name="provider_name" placeholder="Provider name" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" autocomplete="email" placeholder="client@example.com" required />
+            </label>
+            <label class="wide">
+              Request
+              <textarea name="request" rows="5" placeholder="What is the patient requesting?" required></textarea>
+            </label>
+            <button class="primary wide" type="submit">Route Message</button>
+          </form>
+
+          <section id="currentClientResult" class="surface result-pane">
+            <h2>Routing</h2>
+            <div id="currentClientContent" class="empty-state">No current-client message routed.</div>
+          </section>
+        </div>
+      </section>
+
+      <section id="payerRules" class="panel">
+        <div class="split">
+          <form id="payerRuleForm" class="surface form-stack">
+            <h2>Add Payer Rule</h2>
+            <label>
+              Insurance name
+              <input name="payer_name" required placeholder="Blue Cross Blue Shield" />
+            </label>
+            <label>
+              Aliases
+              <input name="aliases" placeholder="BCBS, Anthem, Blue Cross" />
+            </label>
+            <label>
+              Plan type
+              <select name="plan_type">
+                <option value="commercial">Commercial</option>
+                <option value="medicaid">Medicaid</option>
+                <option value="medicare">Medicare</option>
+                <option value="marketplace">Marketplace</option>
+                <option value="self_pay">Self-pay</option>
+                <option value="unknown">Unknown</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select name="status">
+                <option value="accepted">Accepted</option>
+                <option value="maybe">Maybe</option>
+                <option value="not_accepted">Not accepted</option>
+                <option value="staff_review">Staff review</option>
+              </select>
+            </label>
+            <label>
+              Notes
+              <textarea name="notes" rows="4"></textarea>
+            </label>
+            <button class="primary" type="submit">Add Rule</button>
+          </form>
+
+          <section class="surface table-wrap">
+            <h2>Payer Rules</h2>
+            <div id="payerRulesTable"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="providers" class="panel">
+        <section class="surface table-wrap">
+          <h2>Provider Directory</h2>
+          <div id="providersTable"></div>
+        </section>
+      </section>
+
+      <section id="agentTools" class="panel">
+        <div class="work-grid">
+          <section class="surface">
+            <h2>Voice Tool Endpoints</h2>
+            <pre id="toolList" class="code-block"></pre>
+          </section>
+          <section class="surface">
+            <h2>System Guardrails</h2>
+            <pre id="promptPreview" class="code-block"></pre>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

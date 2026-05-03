@@ -1,0 +1,66 @@
+services:
+  - type: web
+    name: practice-intake-agent
+    env: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: practice-intake-agent-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATA_FILE
+        value: /var/data/db.json
+      - key: DASHBOARD_USERNAME
+        sync: false
+      - key: DASHBOARD_PASSWORD
+        sync: false
+      - key: PRACTICE_NAME
+        value: Student Practice Intake Demo
+      - key: ASSISTANT_NAME
+        value: Annie
+      - key: PRACTICE_PHONE
+        value: "(555) 010-0000"
+      - key: PRACTICE_PORTAL_URL
+        value: https://example.com/
+      - key: PRACTICE_CITY
+        value: Phoenix
+      - key: PRACTICE_STATE
+        value: AZ
+      - key: PRACTICE_ZIP
+        value: "85001"
+      - key: PRACTICE_TIME_ZONE
+        value: America/Phoenix
+      - key: DEFAULT_INTAKE_SLOT_MINUTES
+        value: "60"
+      - key: MIN_SCHEDULING_LEAD_HOURS
+        value: "24"
+      - key: DISABLED_AUTO_SCHEDULE_PROVIDER_IDS
+        value: prov_robert_westerman
+      - key: GOOGLE_CALENDAR_ENABLED
+        value: "false"
+      - key: DEEPGRAM_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_CHAT_COMPLETIONS_URL
+        value: https://api.openai.com/v1/chat/completions
+      - key: DEEPGRAM_AGENT_URL
+        value: wss://agent.deepgram.com/v1/agent/converse
+      - key: DEEPGRAM_LISTEN_MODEL
+        value: nova-3
+      - key: DEEPGRAM_THINK_MODEL
+        value: gpt-4o-mini
+      - key: DEEPGRAM_SPEAK_MODEL
+        value: aura-2-thalia-en
+      - key: CALL_END_DELAY_MS
+        value: "9000"
+      - key: DEEPGRAM_KEEPALIVE_MS
+        value: "4000"
+      - key: WEBSOCKET_PING_MS
+        value: "25000"
